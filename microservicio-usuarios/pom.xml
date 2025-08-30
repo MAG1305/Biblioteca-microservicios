@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	
+	<!-- Referencia al POM padre -->
+	<parent>
+		<groupId>co.analisys</groupId>
+		<artifactId>biblioteca-parent</artifactId>
+		<version>1.0.0</version>
+		<relativePath>../biblioteca-parent/pom.xml</relativePath>
+	</parent>
+	
+	<artifactId>usuarioservice</artifactId>
+	<name>usuarioservice</name>
+	<description>Microservicio Usuarios</description>
+	
+	<!-- Solo especificar dependencias específicas si las hay -->
+	<dependencies>
+		<!-- Las dependencias comunes ya están heredadas del POM padre -->
+		<dependency>
+			<groupId>co.analisys</groupId>
+			<artifactId>biblioteca-common</artifactId>
+			<version>1.0.0</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<mainClass>co.analisys.biblioteca.UsuarioServiceApplication</mainClass>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>repackage</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
